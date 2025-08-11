@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Step Form</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="form-container">
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-line">
+            <div class="progress-line-fill"></div>
+        </div>
+        <div class="progress-step active" data-step="1">1</div>
+        <div class="progress-step" data-step="2">2</div>
+        <div class="progress-step" data-step="3">3</div>
+        <div class="progress-step" data-step="4">4</div>
+    </div>
+
+    <!-- Step 1: Personal Information -->
+    <div class="form-step active" id="step-1">
+        <h2>Personal Information</h2>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" required>
+                <div class="error-message">First name is required</div>
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" required>
+                <div class="error-message">Last name is required</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+            <div class="error-message">Please enter a valid email address</div>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+            <div class="error-message">Phone number is required</div>
+        </div>
+        <div class="btn-group">
+            <div></div>
+            <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+        </div>
+    </div>
+
+    <!-- Step 2: Address Information -->
+    <div class="form-step" id="step-2">
+        <h2>Address Information</h2>
+        <div class="form-group">
+            <label for="address">Street Address</label>
+            <input type="text" id="address" name="address" required>
+            <div class="error-message">Address is required</div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" required>
+                <div class="error-message">City is required</div>
+            </div>
+            <div class="form-group">
+                <label for="state">State</label>
+                <select id="state" name="state" required>
+                    <option value="">Select State</option>
+                    <option value="AL">Alabama</option>
+                    <option value="CA">California</option>
+                    <option value="FL">Florida</option>
+                    <option value="NY">New York</option>
+                    <option value="TX">Texas</option>
+                </select>
+                <div class="error-message">Please select a state</div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="zipCode">ZIP Code</label>
+                <input type="text" id="zipCode" name="zipCode" required>
+                <div class="error-message">ZIP code is required</div>
+            </div>
+            <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                    <option value="">Select Country</option>
+                    <option value="US">United States</option>
+                    <option value="CA">Canada</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="AU">Australia</option>
+                </select>
+                <div class="error-message">Please select a country</div>
+            </div>
+        </div>
+        <div class="btn-group">
+            <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+            <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+        </div>
+    </div>
+
+    <!-- Step 3: Professional Information -->
+    <div class="form-step" id="step-3">
+        <h2>Professional Information</h2>
+        <div class="form-group">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" name="jobTitle" required>
+            <div class="error-message">Job title is required</div>
+        </div>
+        <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" required>
+            <div class="error-message">Company name is required</div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="experience">Years of Experience</label>
+                <select id="experience" name="experience" required>
+                    <option value="">Select Experience</option>
+                    <option value="0-1">0-1 years</option>
+                    <option value="2-5">2-5 years</option>
+                    <option value="6-10">6-10 years</option>
+                    <option value="10+">10+ years</option>
+                </select>
+                <div class="error-message">Please select experience level</div>
+            </div>
+            <div class="form-group">
+                <label for="salary">Expected Salary</label>
+                <input type="number" id="salary" name="salary" placeholder="50000">
+                <div class="error-message">Please enter expected salary</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Skills</label>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <input type="checkbox" id="html" name="skills" value="HTML">
+                    <label for="html">HTML</label>
+                </div>
+                <div class="skill-item">
+                    <input type="checkbox" id="css" name="skills" value="CSS">
+                    <label for="css">CSS</label>
+                </div>
+                <div class="skill-item">
+                    <input type="checkbox" id="javascript" name="skills" value="JavaScript">
+                    <label for="javascript">JavaScript</label>
+                </div>
+                <div class="skill-item">
+                    <input type="checkbox" id="react" name="skills" value="React">
+                    <label for="react">React</label>
+                </div>
+                <div class="skill-item">
+                    <input type="checkbox" id="nodejs" name="skills" value="Node.js">
+                    <label for="nodejs">Node.js</label>
+                </div>
+                <div class="skill-item">
+                    <input type="checkbox" id="python" name="skills" value="Python">
+                    <label for="python">Python</label>
+                </div>
+            </div>
+        </div>
+        <div class="btn-group">
+            <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+            <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+        </div>
+    </div>
+
+    <!-- Step 4: Review & Submit -->
+    <div class="form-step" id="step-4">
+        <h2>Review & Submit</h2>
+        <div class="form-group">
+            <label for="bio">Tell us about yourself</label>
+            <textarea id="bio" name="bio" rows="4" placeholder="Write a brief bio..."></textarea>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the terms and conditions</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="newsletter" name="newsletter">
+            <label for="newsletter">Subscribe to our newsletter</label>
+        </div>
+        <div data-my-sdk-consent-text="I agree to the use of cookies and tracking."
+                data-my-sdk-consent-lang="en"
+        >By clicking YES you agree to be called, emailed or texted by Shapiro Legal Group PLLC at the cell phone or landline number: (315) 345-6535 and email address you provided using automated or pre-recorded technology even if you are on a Federal or State do not call or do not email list. Your consent to receive the calls or texts is not a condition of any purchase. ATTORNEY ADVERTISING
+
+            By submitting YES, I give my signature for express written consent to be called, emailed or texted from ExactCare Pharmacy about health related offers using automated technology at (315) 345-6535 even if I am on the DNC or DNE list or provided a wireless number. I understand that my consent is not required as a precondition for purchasing or receiving any property, goods or service and that I can revoke my consent at any time.
+
+            By clicking 'YES', I provide my electronic signature expressly consenting to be contacted from Platinum Choice Healthcare LLC at the number provided: (315) 345-6535 regarding products or services, including Medicare Supplement, Medicare Advantage, and prescription drug insurance plans via live telephone call, text, or email. I understand that my telephone company may impose charges on me for these contacts, and I am not required to enter into this agreement as a condition of any purchase. I understand I can make a purchase or speak to a licensed insurance agent without granting this consent, and I may revoke this consent at any time. We do not offer every plan available in your area. Any information we provide is limited to those plans we do offer in your area. Please contact Medicare.gov or 1–800–MEDICARE (24 hours a day/7 days a week) to get information on all of your options. Agents are not connected with or endorsed by the U.S. government or the federal Medicare program. I agree to the Terms of Use and Privacy Policy.
+
+            By clicking 'YES' below, I provide my electronic signature expressly consenting to have a representative from Tax Relief Advocates to contact me via telephone call or text at this number: (315) 345-6535 even if my number is on a federal, state, or company do not call registry. I understand these calls may be generated using an automated telephone dialer and that my consent is not required as a precondition for purchasing or receiving any property, goods or service. Consent may be revoked by any reasonable measure.
+
+            By clicking Yes, I expressly consent to receive marketing phone calls and/or text SMS messages from Citizens Disability on the landline and/or mobile number that I have provided, (315) 345-6535, regarding my disability claim, Benefits Optimization, Medicare, and/or Pharmacy services. I confirm that the phone number above is accurate and I am the regular user of that phone. I understand that these calls and/or text messages may be generated using an autodialer. I also agree to Citizens Disability’s SMS Terms and Conditions and Privacy Policy. Consent is not required to obtain any good or service. Reply STOP to cancel, HELP for info. Msg & data rates may apply. Message frequency varies.
+
+            This is a sponsored ad. By clicking 'YES' below, I give my express consent authorizing Fit Financial Group LLC, Credifi, Grace & Grit Marketing Group LLC to contact me by telephone or text message, delivered via automated technology at this number: (315) 345-6535 (for which I am the primary user and subscriber), including wireless number(s), if applicable. This consent applies even if my number is on a Federal, State or Company Do-Not-Call List. I understand that my consent is not required as a condition for purchasing or receiving any property, goods or service and I can revoke consent at any time through any reasonable means.
+
+            By signing up / continuing, I confirm I am at least 18 years old and I agree to Colgate-Palmolive’s Privacy Policy and Terms of Use; I agree to receive marketing and promotional emails and other communications from Hill's Pet Nutrition and Colgate-Palmolive Company’s Family of Brands; and I agree to Colgate-Palmolive Company’s Family of Brands’ processing of my personal information to provide me with personalized advertisements, content, and offers, and for other purposes provided in the Privacy Policy. Unsubscribe from direct email communications at any time.
+
+            By clicking yes, I represent that I am 18+ years of age and I agree to receive email offers from TheInsuranceInvestigators.com. I accept the Terms of Service and Privacy Policy. *Terms and conditions may apply.
+
+            By clicking yes, I provide my electronic signature expressly consenting that I am 18+ years of age and I agree to receive email offers from MintMarketOnline.com. I accept the Terms of Use and Privacy Policy. *Terms and conditions may apply.
+
+            By clicking "YES" I provide my signature consenting to contact from CoverageX, Jobble Insurance Services and DriveTake at the number (315) 345-6535 I provided regarding products or services via live, automated or prerecorded telephone call, text, or email, even if that number is on any local, state or national “Do Not Call” list. I consent to these telephone calls being monitored or recorded. I understand that my telephone company may impose charges on me for these contacts, and I am not required to enter into this agreement as a condition of any purchase. I can revoke this consent by notifying us. I agree to the Terms of Use and Privacy Policy.
+
+            By clicking "Yes", you agree to receive recurring automated promotional and personalized marketing email and text messages (e.g. cart reminders) from PrizeGrab at the cell number (315) 345-6535 used when signing up. This consent applies even if my number is on a Federal, State, or Company Do Not Call list. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Msg frequency varies. Msg and data rates may apply. You may view our Privacy Policy and Terms of Use at any time.
+
+            By clicking "Yes", you agree to receive recurring automated promotional and personalized marketing email and text messages (e.g. cart reminders) from TriviaPop at the cell number (315) 345-6535 used when signing up. This consent applies even if my number is on a Federal, State, or Company Do Not Call list. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Msg frequency varies. Msg and data rates may apply. You may view our Privacy Policy and Terms of Use at any time.</div>
+        <div class="btn-group">
+            <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+            <button type="button" class="btn btn-submit" onclick="submitForm()">Submit</button>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="form-step" id="success-step">
+        <div class="success-message">
+            <div class="success-icon">✓</div>
+            <h2>Registration Successful!</h2>
+            <p>Thank you for completing the registration. We'll be in touch soon.</p>
+        </div>
+    </div>
+</div>
+
+<script src="/dist/index.umd.js"></script>
+<script src="./script.js" ></script>
+</body>
+</html>
